@@ -101,6 +101,14 @@ export default function Home() {
               <span className="font-body text-primary-container tracking-widest uppercase text-xs mb-2 block">ADVISORY BOARD</span>
               <h2 className="font-display font-black text-5xl text-white uppercase tracking-tight">MENTORS</h2>
             </div>
+            <div className="hidden md:flex gap-4">
+              <button className="w-12 h-12 border border-outline-variant flex items-center justify-center hover:bg-primary hover:border-primary hover:text-on-primary-container transition-all">
+                <span className="material-symbols-outlined">chevron_left</span>
+              </button>
+              <button className="w-12 h-12 border border-outline-variant flex items-center justify-center hover:bg-primary hover:border-primary hover:text-on-primary-container transition-all">
+                <span className="material-symbols-outlined">chevron_right</span>
+              </button>
+            </div>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {/* Mentor Card 1 */}

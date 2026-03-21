@@ -1,51 +1,52 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { motion } from "framer-motion";
 
 const NAV_LINKS = [
-  { name: "Home", href: "/" },
-  { name: "Team", href: "/team" },
-  { name: "Sponsors", href: "/sponsors" },
-  { name: "Blog", href: "/blog" },
-  { name: "Contact", href: "/contact" },
-  { name: "Brochure", href: "/brochure" },
+  { name: "HOME", href: "/" },
+  { name: "TEAM", href: "/team" },
+  { name: "SPONSORS", href: "/sponsors" },
+  { name: "BLOG", href: "/blog" },
+  { name: "CONTACT", href: "/contact" },
 ];
 
 export default function Navbar() {
   const pathname = usePathname();
 
   return (
-    <header className="fixed top-0 w-full z-50 bg-[#0A0A0A]/80 backdrop-blur-md border-b border-border transition-all">
-      <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-        <Link href="/" className="font-display font-bold text-2xl tracking-widest text-text-high hover:text-primary transition-colors">
-          TEAM ARION
-        </Link>
-        <nav className="hidden md:flex gap-8">
-          {NAV_LINKS.map((link) => {
-            const isActive = pathname === link.href;
-            return (
-              <Link
-                key={link.name}
-                href={link.href}
-                className={`text-sm tracking-wide font-medium transition-colors relative pb-1 ${
-                  isActive ? "text-primary" : "text-text-muted hover:text-text-high"
-                }`}
-              >
-                {link.name}
-                {isActive && (
-                  <motion.div
-                    layoutId="navbar-indicator"
-                    className="absolute -bottom-1 left-0 right-0 h-0.5 bg-primary"
-                    transition={{ type: "spring", stiffness: 300, damping: 30 }}
-                  />
-                )}
-              </Link>
-            );
-          })}
-        </nav>
+    <nav className="fixed top-0 w-full z-50 bg-[#131313]/90 backdrop-blur-md border-b border-primary/20 flex justify-between items-center px-6 py-4 max-w-[1920px] mx-auto left-0 right-0">
+      <div className="flex items-center gap-4">
+        <Image alt="TEAM ARION Logo" width={32} height={32} src="/images/logo.png" className="h-8 w-8 object-contain" />
+        <span className="text-xl font-black text-primary tracking-tighter font-display uppercase">TEAM ARION</span>
       </div>
-    </header>
+      
+      <div className="hidden md:flex items-center gap-8">
+        {NAV_LINKS.map((link) => {
+          const isActive = pathname === link.href || (link.href !== "/" && pathname.startsWith(link.href));
+          return (
+            <Link
+              key={link.name}
+              href={link.href}
+              className={`font-display font-bold uppercase tracking-tight transition-all duration-300 ${
+                isActive 
+                  ? "text-primary border-b border-primary pb-1" 
+                  : "text-white/70 hover:text-white"
+              }`}
+            >
+              {link.name}
+            </Link>
+          );
+        })}
+      </div>
+      
+      <div className="flex items-center gap-6">
+        <button className="hidden lg:block bg-primary text-on-primary-container font-display font-bold px-6 py-2 tracking-tight hover:brightness-110 active:scale-95 transition-all">
+          JOIN US
+        </button>
+        <span className="material-symbols-outlined text-white/70 cursor-pointer hover:text-primary transition-colors">menu</span>
+      </div>
+    </nav>
   );
 }
