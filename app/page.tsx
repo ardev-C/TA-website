@@ -7,8 +7,18 @@ export default function Home() {
     <div className="pt-0">
       {/* Hero Section */}
       <section className="relative h-[921px] flex items-center justify-center overflow-hidden border-b border-outline-variant/20 -mt-20">
-        <div className="absolute inset-0 speed-lines z-0"></div>
-        <div className="absolute inset-0 kinetic-gradient z-0"></div>
+        <video 
+          autoPlay 
+          loop 
+          muted 
+          playsInline
+          className="absolute inset-0 w-full h-full object-cover z-0 opacity-60"
+        >
+          <source src="/videos/LandingPageVideo.mp4" type="video/mp4" />
+        </video>
+        <div className="absolute inset-0 bg-black/40 z-0 pointer-events-none"></div>
+        <div className="absolute inset-0 speed-lines z-0 pointer-events-none"></div>
+        <div className="absolute inset-0 kinetic-gradient z-0 opacity-80 pointer-events-none"></div>
         <div className="relative z-10 container mx-auto px-6 text-center mt-20">
           <p className="font-display font-bold text-primary-container tracking-[0.3em] text-sm md:text-base mb-4 uppercase">
             FORMULA STUDENT INDIA — 2025
