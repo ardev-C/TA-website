@@ -16,20 +16,20 @@ export default function ContactPage() {
           <p className="text-text-muted text-lg max-w-md mb-12">
             Interested in sponsoring Team Arion, joining the squad, or just want to talk engineering? Send us a transmission.
           </p>
-          
+
           <div className="space-y-6">
             <div>
-              <h3 className="font-display font-bold text-primary tracking-widest uppercase text-sm mb-2">Headquarters</h3>
-              <p className="text-text-muted">Engineering Building<br/>University Campus<br/>City, State 12345</p>
+              <h3 className="font-display font-bold text-primary tracking-widest uppercase text-sm mb-2">Our Workshop</h3>
+              <p className="text-text-muted">First Year Block<br />Nitte Meenakshi Institute of Technology<br />Yelahanka, Bangalore 560064</p>
             </div>
             <div>
               <h3 className="font-display font-bold text-primary tracking-widest uppercase text-sm mb-2">Email</h3>
-              <p className="text-text-muted text-lg">contact@team-arion.com</p>
+              <p className="text-text-muted text-lg">arion.racing@nmit.ac.in</p>
             </div>
           </div>
         </motion.div>
 
-        <motion.form 
+        <motion.form
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.5, delay: 0.2 }}
