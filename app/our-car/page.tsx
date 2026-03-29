@@ -12,8 +12,9 @@ export default function OurCarPage() {
   return (
     <div className="h-screen w-full flex bg-[#050505] text-white overflow-hidden">
       
-      {/* LEFT: Viewer Area */}
+     
       <div className="flex-1 relative flex items-center justify-center">
+
 
         {/* 🌌 RADIAL GLOW BACKGROUND */}
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(0,255,200,0.12),transparent_60%)]" />
@@ -27,6 +28,12 @@ export default function OurCarPage() {
         </div>
 
         {/* 🧠 STATUS PANEL */}
+
+        
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(0,255,200,0.08),transparent_70%)]" />
+
+        
+
         <div className="absolute top-20 left-10 bg-white/5 backdrop-blur-md border border-white/10 p-4 rounded-lg text-xs w-[200px]">
           <div className="flex justify-between mb-2">
             <span className="text-white/60">STATUS</span>
@@ -47,17 +54,30 @@ export default function OurCarPage() {
           </div>
         </div>
 
+
         {/* 🧱 3D VIEWER */}
         <div className="w-[650px] h-[650px] relative z-10">
           <CarViewer view={view} focus={focus} />
         </div>
 
         {/* 🎮 CONTROLS */}
+
+        
+        <div className="w-[600px] h-[600px] relative">
+          <CarViewer view={view} focus={focus} />
+        </div>
+
+        
+
         <ViewControls view={view} setView={setView} />
 
       </div>
 
+
       {/* RIGHT: SIDE PANEL */}
+
+     
+
       <SidePanel setFocus={setFocus} />
 
     </div>
