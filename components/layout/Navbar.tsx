@@ -10,7 +10,7 @@ const NAV_LINKS = [
   { name: "Our Car", href: "/our-car" },
   { name: "SPONSORS", href: "/sponsors" },
   { name: "BLOG", href: "/blog" },
-  { name: "CONTACT", href: "/contact" },
+
 ];
 
 export default function Navbar() {

@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 
 // --- Mentor Data Types ---
 interface Mentor {
@@ -152,12 +153,11 @@ export default function Home() {
             LIMITS
           </h1>
           <div className="flex flex-col md:flex-row items-center justify-center gap-4">
-            <button className="w-full md:w-auto px-10 py-4 bg-primary-container text-on-primary-container font-display font-bold tracking-widest text-lg hover:brightness-110 transition-all border border-primary-container">
-              ENGINEERING SPECS
-            </button>
-            <button className="w-full md:w-auto px-10 py-4 border border-outline-variant text-white font-display font-bold tracking-widest text-lg hover:bg-white/5 transition-all">
-              BROCHURE
-            </button>
+            <Link href="/brochure">
+  <button className="w-full md:w-auto px-10 py-4 border border-outline-variant text-white font-display font-bold tracking-widest text-lg hover:bg-white/5 transition-all">
+    OUR BROCHURE
+  </button>
+</Link>
           </div>
         </div>
 

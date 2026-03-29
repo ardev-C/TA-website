@@ -9,7 +9,7 @@ export default function ViewControls({ view, setView }: any) {
   ];
 
   return (
-    <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex gap-2 bg-white/5 backdrop-blur-lg border border-white/10 rounded-xl p-2">
+    <div className="absolute top-24 right-6 flex flex-col gap-2 bg-white/5 backdrop-blur-lg border border-white/10 rounded-xl p-2">
 
       {buttons.map((btn) => (
         <button
