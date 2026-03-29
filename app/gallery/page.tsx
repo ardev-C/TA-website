@@ -4,6 +4,7 @@ import InteractiveBentoGallery from "@/components/UI/photo_grid";
 import { motion } from "framer-motion";
 import Link from "next/link";
 
+
 export default function GalleryPage() {
 
   const mediaItems = [

@@ -80,23 +80,10 @@ export default function Navbar() {
           close
         </button>
         
-        <div className="flex flex-col gap-8 text-2xl font-display font-medium tracking-tighter uppercase">
-          <Link href="/brochure" className="text-white hover:text-primary transition-colors flex items-center gap-4 group" onClick={() => setIsDrawerOpen(false)}>
-            <span className="w-0 h-[2px] bg-primary group-hover:w-8 transition-all duration-300"></span>
-            Brochure
-          </Link>
-          <Link href="/our-journey" className="text-white hover:text-primary transition-colors flex items-center gap-4 group" onClick={() => setIsDrawerOpen(false)}>
-            <span className="w-0 h-[2px] bg-primary group-hover:w-8 transition-all duration-300"></span>
-            Our Journey
-          </Link>
-          <Link href="/contact" className="text-white hover:text-primary transition-colors flex items-center gap-4 group" onClick={() => setIsDrawerOpen(false)}>
-            <span className="w-0 h-[2px] bg-primary group-hover:w-8 transition-all duration-300"></span>
-            Contact Us
-          </Link>
-        </div>
+        
         
         <div className="mt-auto border-t border-white/10 pt-8">
-          <p className="text-white/40 text-[10px] mb-6 uppercase tracking-[0.2em] font-body">Connect With Us</p>
+         
           <div className="flex gap-4">
             <a href="#" className="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center text-white/60 hover:bg-primary hover:text-on-primary-container hover:border-primary transition-all group">
               <span className="material-symbols-outlined text-sm group-hover:scale-110 transition-transform">public</span>
