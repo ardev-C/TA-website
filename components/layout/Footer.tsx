@@ -37,7 +37,7 @@ export default function Footer() {
   </a>
 
   <a
-    href="https://youtube.com/@teamarion"
+    href="https://www.youtube.com/@TeamArionNMIT"
     target="_blank"
     rel="noopener noreferrer"
     className="text-primary/80 hover:text-primary transition-all duration-300 hover:scale-110"
