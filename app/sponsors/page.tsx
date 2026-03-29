@@ -3,13 +3,13 @@
 import { motion } from "framer-motion";
 import Image from "next/image";
 
-const PLATINUM_SPONSORS = [
+const GOLD_SPONSORS = [
   { name: "TITAN TIRES", desc: "Tire Tech & Rubber Compound" },
   { name: "KINETIC ENERGY", desc: "Battery Systems & Inverters" },
 ];
 
-const GOLD_SPONSORS = [
-  "NEXUS_FORGE",
+const SILVER_SPONSORS = [
+  "NEXUS_FGE",
   "PRECISION_GEAR",
   "QUANTUM_LUBES",
   "VERTEX_TOOLS",
@@ -54,7 +54,7 @@ export default function SponsorsPage() {
             className="mb-8 border border-primary/30 p-4 bg-[#08100f]/80 backdrop-blur-sm"
           >
             <Image 
-              src="/images/logo.png" 
+              src="/images/Logo.jpg" 
               alt="Team Arion Racing Logo" 
               width={96} 
               height={96} 
@@ -86,7 +86,7 @@ export default function SponsorsPage() {
 
       {/* Sponsor Grid */}
       <section className="py-24 container mx-auto px-6 max-w-[1920px]">
-        {/* Title Sponsor */}
+        {/* Platinum Sponsor */}
         <div className="mb-24">
           <motion.div 
             initial="hidden"
@@ -97,7 +97,7 @@ export default function SponsorsPage() {
             className="flex items-center gap-4 mb-8"
           >
             <span className="h-[1px] w-12 bg-primary"></span>
-            <h2 className="font-display font-bold text-xs tracking-[0.3em] text-primary uppercase">Title Sponsor</h2>
+            <h2 className="font-display font-bold text-xs tracking-[0.3em] text-primary uppercase">Platinum Sponsor</h2>
           </motion.div>
           
           <motion.div 
@@ -112,7 +112,7 @@ export default function SponsorsPage() {
             
             <div className="flex flex-col md:flex-row items-center justify-between gap-12">
               <div className="flex-1 text-center md:text-left">
-                <h3 className="font-display text-5xl md:text-7xl font-black uppercase tracking-tighter text-white group-hover:text-primary transition-colors">AERODYNAMICS CORP</h3>
+                <h3 className="font-display text-5xl md:text-7xl font-black uppercase tracking-tighter text-white group-hover:text-primary transition-colors">EXEDY</h3>
                 <p className="mt-6 text-white/50 font-body max-w-md uppercase text-sm tracking-wider leading-relaxed">
                   Pioneering computational fluid dynamics and advanced composite solutions for high-performance track testing.
                 </p>
@@ -124,7 +124,7 @@ export default function SponsorsPage() {
           </motion.div>
         </div>
 
-        {/* Platinum Sponsors */}
+        {/* Gold Sponsors */}
         <div className="mb-24">
           <motion.div 
             initial="hidden"
@@ -135,11 +135,11 @@ export default function SponsorsPage() {
             className="flex items-center gap-4 mb-8"
           >
             <span className="h-[1px] w-12 bg-white/40"></span>
-            <h2 className="font-display font-bold text-xs tracking-[0.3em] text-white/50 uppercase">Platinum Sponsors</h2>
+            <h2 className="font-display font-bold text-xs tracking-[0.3em] text-white/50 uppercase">Gold Sponsors</h2>
           </motion.div>
           
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {PLATINUM_SPONSORS.map((sponsor, i) => (
+            {GOLD_SPONSORS.map((sponsor, i) => (
               <motion.div 
                 key={sponsor.name}
                 initial={{ opacity: 0, y: 20 }}
@@ -159,7 +159,7 @@ export default function SponsorsPage() {
           </div>
         </div>
 
-        {/* Gold Sponsors */}
+        {/* Silver Sponsors */}
         <div>
           <motion.div 
             initial="hidden"
@@ -170,11 +170,11 @@ export default function SponsorsPage() {
             className="flex items-center gap-4 mb-8"
           >
             <span className="h-[1px] w-12 bg-outline-variant"></span>
-            <h2 className="font-display font-bold text-xs tracking-[0.3em] text-white/40 uppercase">Gold Sponsors</h2>
+            <h2 className="font-display font-bold text-xs tracking-[0.3em] text-white/40 uppercase">Silver Sponsors</h2>
           </motion.div>
           
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            {GOLD_SPONSORS.map((sponsor, i) => (
+            {SILVER_SPONSORS.map((sponsor, i) => (
               <motion.div 
                 key={sponsor}
                 initial={{ opacity: 0 }}

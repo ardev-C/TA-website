@@ -1,28 +1,46 @@
-"use client";
-
-import { motion } from "framer-motion";
+import BrochureCard from "@/components/brochure_card";
 
 export default function BrochurePage() {
   return (
-    <div className="flex flex-col items-center justify-center min-h-[calc(100vh-80px)] px-6 text-center">
-      <motion.div
-        initial={{ opacity: 0, scale: 0.9 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.6, ease: "easeOut" }}
-        className="bg-surface-container p-12 md:p-24 border border-ghost-border flex flex-col items-center max-w-3xl w-full relative overflow-hidden"
-      >
-        <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary to-primary-dim" />
-        
-        <span className="text-secondary font-display font-bold tracking-widest uppercase mb-4 text-xs md:text-sm">05 // Technical Specs</span>
-        <h1 className="text-4xl md:text-6xl font-display font-bold text-text-high mb-6 uppercase tracking-tight">Full Telemetry</h1>
-        <p className="text-text-muted text-lg mb-12 max-w-lg">
-          Download our comprehensive engineering brochure detailing our powertrain design, chassis tolerances, and aerodynamic simulations.
+    <section className="min-h-screen bg-black px-10 py-20">
+
+      {/* HEADER */}
+      <div className="mb-16">
+        <p className="text-cyan-400 text-sm tracking-widest mb-2">
+          VAULT ACCESS: DOCUMENTATION
         </p>
-        
-        <button className="bg-transparent text-primary border border-primary font-bold px-12 py-5 uppercase tracking-widest hover:bg-primary/10 transition-all">
-          Initiate Download [PDF]
-        </button>
-      </motion.div>
-    </div>
+
+        <h1 className="text-6xl font-bold text-white leading-tight">
+          ENGINEERING <br />
+          <span className="text-cyan-400/30">RESOURCES</span>
+        </h1>
+      </div>
+
+      {/* 👇 THIS IS YOUR CODE */}
+      <div className="grid md:grid-cols-2 gap-10">
+
+        <BrochureCard
+  tag="TECHNICAL SPECS"
+  title="FULL TELEMETRY"
+  description="Comprehensive data logs from the latest shakedown..."
+  type="tech"
+  file="/pdfs/engineering.pdf"
+/>
+
+<BrochureCard
+  tag="PARTNERSHIP KIT"
+  title="SPONSORSHIP PACK"
+  description="The definitive guide to Team Arion’s mission..."
+  type="sponsor"
+  stats={[
+    { label: "EXPOSURE", value: "12M+" },
+    { label: "REACH", value: "GLOBAL" },
+  ]}
+  file="/pdfs/sponsorship.pdf"
+/>
+
+      </div>
+
+    </section>
   );
 }
