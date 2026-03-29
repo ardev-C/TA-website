@@ -3,7 +3,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
 
 const NAV_LINKS = [
   { name: "TEAM", href: "/team" },
@@ -15,11 +14,10 @@ const NAV_LINKS = [
 
 export default function Navbar() {
   const pathname = usePathname();
-  const [isDrawerOpen, setIsDrawerOpen] = useState(false);
 
   return (
     <>
-      <nav className="fixed top-0 w-full z-50 bg-[#131313]/90 backdrop-blur-md border-b border-primary/20 flex justify-between items-center px-6 py-4 max-w-[1920px] mx-auto left-0 right-0">
+      <nav className="fixed top-0 w-full z-50 bg-[#131313]/90 backdrop-blur-md border-b border-primary/20 flex px-6 py-4 max-w-[1920px] mx-auto left-0 right-0 items-center justify-between">
       <Link href="/" className="flex items-center gap-4">
   <Image alt="TEAM ARION Logo" width={32} height={32} src="/images/logo.jpg" className="h-8 w-8 object-contain" />
   <span className="text-xl font-black text-primary tracking-tighter font-display uppercase">
@@ -27,7 +25,7 @@ export default function Navbar() {
   </span>
 </Link>
       
-      <div className="hidden md:flex items-center gap-8">
+      <div className="absolute left-1/2 -translate-x-1/2 hidden md:flex items-center gap-8">
         {NAV_LINKS.map((link) => {
           const isActive = pathname === link.href || (link.href !== "/" && pathname.startsWith(link.href));
           return (
@@ -45,56 +43,7 @@ export default function Navbar() {
           );
         })}
       </div>
-      
-      <div className="flex items-center gap-6">
-        <button 
-          onClick={() => setIsDrawerOpen(true)}
-          className="material-symbols-outlined text-white/70 cursor-pointer hover:text-primary transition-colors focus:outline-none"
-        >
-          menu
-        </button>
-      </div>
     </nav>
-
-    {/* Side Drawer Overlay */}
-    <div 
-      className={`fixed inset-0 z-[60] transition-opacity duration-300 ${
-        isDrawerOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
-      }`}
-    >
-      <div 
-        className="absolute inset-0 bg-black/60 backdrop-blur-sm" 
-        onClick={() => setIsDrawerOpen(false)}
-      />
-      
-      {/* Side Drawer Panel */}
-      <div 
-        className={`absolute top-0 right-0 h-full w-full max-w-sm bg-[#131313]/80 backdrop-blur-xl border-l border-white/10 p-8 flex flex-col transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-          isDrawerOpen ? "translate-x-0" : "translate-x-full"
-        }`}
-      >
-        <button 
-          className="self-end material-symbols-outlined text-white/50 hover:text-primary transition-colors mb-12 text-3xl focus:outline-none" 
-          onClick={() => setIsDrawerOpen(false)}
-        >
-          close
-        </button>
-        
-        
-        
-        <div className="mt-auto border-t border-white/10 pt-8">
-         
-          <div className="flex gap-4">
-            <a href="#" className="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center text-white/60 hover:bg-primary hover:text-on-primary-container hover:border-primary transition-all group">
-              <span className="material-symbols-outlined text-sm group-hover:scale-110 transition-transform">public</span>
-            </a>
-            <a href="#" className="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center text-white/60 hover:bg-primary hover:text-on-primary-container hover:border-primary transition-all group">
-              <span className="material-symbols-outlined text-sm group-hover:scale-110 transition-transform">share</span>
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
     </>
   );
 }

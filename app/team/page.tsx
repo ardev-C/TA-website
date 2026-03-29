@@ -1,220 +1,137 @@
-"use client";
+import { teamData } from "@/lib/data/team";
+import { Metadata } from 'next';
 
-import { motion } from "framer-motion";
-import Image from "next/image";
-import { useState } from "react";
-
-const DEPARTMENTS = [
-  "CHASSIS",
-  "ELECTRICALS & ELECTRONICS",
-  "AERODYNAMICS",
-  "POWERTRAIN",
-  "VEHICLE DYNAMICS",
-  "BUSINESS & MANAGEMENT",
-  "MEDIA & MARKETING"
-];
-
-const ADVISORY_BOARD = [
-  { name: "DR. MARCUS THORNE", role: "PRINCIPAL ADVISOR", image: "/images/mentor-1.png" },
-  { name: "ELENA RODRIGUEZ", role: "AERODYNAMICS LEAD", image: "/images/mentor-2.png" },
-  { name: "JAMES CHEN", role: "POWERTRAIN SYSTEMS", image: "/images/mentor-3.png" },
-  { name: "SARAH JENKINS", role: "TECHNICAL DIRECTOR", image: "/images/mentor-4.png" }
-];
-
-const MEMBERS = [
-  { name: "ALEX VANCE", role: "DEPT HEAD", desc: "Specialist in carbon-fiber monocoque construction and structural analysis.", dots: ["primary", "outline", "outline"] },
-  { name: "MIA SOROKIN", role: "SENIOR ENGINEER", desc: "Focusing on high-performance electric drivetrain optimization.", dots: ["primary", "primary", "outline"] },
-  { name: "TOM RIKER", role: "ENGINEER", desc: "Kinematics specialist working on active suspension geometries.", dots: ["primary", "outline", "outline"] },
-  { name: "LISA PARK", role: "ENGINEER", desc: "Developing lightweight CNC components for unsprung mass reduction.", dots: ["primary", "outline", "outline"] },
-  { name: "KEVIN LOU", role: "JUNIOR ENGINEER", desc: "Materials testing and composite curing specialist.", dots: ["primary", "outline", "outline"] },
-];
-
-const fadeIn = {
-  hidden: { opacity: 0, y: 30 },
-  visible: { opacity: 1, y: 0 }
+export const metadata: Metadata = {
+  title: 'Our Team | TEAM ARION',
+  description: 'A collective of precision-driven engineers and creative strategists.',
 };
 
 export default function TeamPage() {
-  const [activeTab, setActiveTab] = useState(DEPARTMENTS[0]);
-
   return (
-    <div className="bg-surface text-on-surface font-body selection:bg-primary-container selection:text-on-primary-container min-h-screen">
+    <div className="bg-[#0d1514] text-[#dce4e2] font-body selection:bg-[#0beae0] selection:text-[#006560] min-h-screen relative overflow-hidden">
+      
+      {/* Massive Parallax Background Text (from previous request) */}
+      <div className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full text-center z-0 pointer-events-none select-none opacity-[0.03]">
+        <h1 className="font-display text-[15vw] md:text-[20vw] font-black uppercase tracking-tighter leading-none text-white whitespace-nowrap">
+          ENGINEERS OF SPEED
+        </h1>
+      </div>
 
-      {/* Hero Section */}
-<section className="relative h-[80vh] min-h-[600px] w-full flex items-center justify-center overflow-hidden border-b border-primary/20 bg-surface">
-  <div className="absolute inset-0 z-0">
-    <div className="absolute inset-0 bg-gradient-to-b from-surface/40 via-surface/80 to-surface z-10"></div>
-    <div className="absolute inset-0 w-full h-full bg-[#1c1b1b] opacity-40 blur-sm scale-105 z-0" />
-
-    <img
-      src="/images/Car_1.jpeg"
-      alt="Team Arion car"
-      className="absolute inset-0 w-full h-full object-cover z-0 opacity-40"
-    />
-  </div>
-
-  <div className="relative z-20 mt-16 px-6 text-center">
-    <motion.div
-      initial="hidden"
-      animate="visible"
-      transition={{ duration: 0.8 }}
-      variants={fadeIn}
-      className="flex flex-col items-center"
-    >
-      <span className="font-body mb-6 text-[0.6875rem] font-bold uppercase tracking-[0.3em] text-primary">
-        Precision Engineering Excellence
-      </span>
-      <h1 className="font-display mb-8 text-5xl font-black uppercase leading-none tracking-tighter text-white md:text-8xl lg:text-9xl">
-        ENGINEERS <br /> OF SPEED
-      </h1>
-      <div className="h-1 w-32 bg-primary"></div>
-    </motion.div>
-  </div>
-</section>
-
-      {/* Advisory Board / Leadership Section */}
-      <section className="py-24 px-8 md:px-24 bg-surface-container-lowest border-b border-outline-variant/20">
-        <div className="max-w-[1920px] mx-auto">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.6 }}
-            variants={fadeIn}
-            className="flex justify-between items-end mb-16"
-          >
-            <div className="space-y-4">
-              <span className="font-body text-primary tracking-[0.2em] text-[0.6875rem] font-bold">GUIDANCE & STRATEGY</span>
-              <h2 className="font-display text-4xl md:text-5xl font-black uppercase tracking-tight text-white">ADVISORY BOARD</h2>
+      <main className="pt-32 pb-20 relative z-10">
+        
+        {/* Hero Section */}
+        <section className="max-w-7xl mx-auto px-8 mb-24">
+          <h1 className="font-display text-7xl md:text-9xl font-black uppercase tracking-tighter mb-4 leading-[0.9] text-white">
+            OUR <span className="text-[#0beae0]">TEAM</span>
+          </h1>
+          <div className="flex justify-between items-end border-t border-[#3b4a48] pt-6">
+            <p className="max-w-xl text-[#c6c6c7] font-light text-lg">
+              A collective of precision-driven engineers and creative strategists pushing the boundaries of Formula Student competition. Every member is a critical component of the Arion legacy.
+            </p>
+            <div className="hidden md:block text-right">
+              <span className="font-label text-xs tracking-widest text-[#849492] uppercase block mb-1">CURRENT ROSTER</span>
+              <span className="font-display text-4xl font-bold text-white">54 MEMBERS</span>
             </div>
-            <div className="hidden md:block h-[1px] flex-1 bg-outline-variant/20 mx-12 mb-4"></div>
-          </motion.div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {ADVISORY_BOARD.map((advisor, i) => (
-              <motion.div
-                key={advisor.name}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, margin: "-50px" }}
-                transition={{ duration: 0.5, delay: i * 0.1 }}
-                className="group relative bg-[#1c1b1b] border border-outline-variant/20 overflow-hidden"
-              >
-                <div className="aspect-[3/4] overflow-hidden bg-[#2a2a2a] relative">
-                  <Image
-                    src={advisor.image}
-                    alt={advisor.name}
-                    fill
-                    className="object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700"
-                  />
-                </div>
-                <div className="p-8 border-t border-outline-variant/20">
-                  <h3 className="font-display text-xl font-black uppercase text-white tracking-tight">{advisor.name}</h3>
-                  <p className="font-body text-[0.6875rem] text-primary tracking-widest mt-2 font-bold">{advisor.role}</p>
-                </div>
-              </motion.div>
-            ))}
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Departments Section */}
-      <section className="py-24 px-8 md:px-24 bg-surface">
-        <div className="max-w-[1920px] mx-auto">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            variants={fadeIn}
-            className="mb-16"
-          >
-            <span className="font-body text-primary tracking-[0.2em] text-[0.6875rem] font-bold block mb-4">ORGANIZATIONAL STRUCTURE</span>
-            <h2 className="font-display text-4xl md:text-5xl font-black uppercase tracking-tight text-white">DEPARTMENTS</h2>
-          </motion.div>
-
-          {/* Department Tabs */}
-          <div className="flex overflow-x-auto border-b border-outline-variant/20 mb-12 gap-10 no-scrollbar">
-            {DEPARTMENTS.map(tab => (
-              <button
-                key={tab}
-                onClick={() => setActiveTab(tab)}
-                className={`font-display font-bold uppercase tracking-widest text-sm pb-4 whitespace-nowrap transition-all ${activeTab === tab
-                  ? "text-primary border-b-2 border-primary"
-                  : "text-white/40 hover:text-white"
-                  }`}
-              >
-                {tab}
-              </button>
-            ))}
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[1px] bg-outline-variant/20 border border-outline-variant/20">
-            {MEMBERS.map((member, i) => (
-              <motion.div
-                key={member.name}
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: i * 0.05 }}
-                className="bg-[#1c1b1b] p-10 border border-outline-variant/5 hover:bg-[#201f1f] transition-colors"
-              >
-                <span className="font-body text-primary text-[0.6rem] font-bold tracking-widest uppercase block mb-3">{member.role}</span>
-                <h4 className="font-display text-2xl font-black uppercase text-white tracking-tight">{member.name}</h4>
-                <p className="font-body text-white/50 text-sm mt-4 min-h-[40px] leading-relaxed">{member.desc}</p>
-
-                <div className="mt-8 flex gap-3">
-                  {member.dots.map((dot, idx) => (
-                    <div
-                      key={idx}
-                      className={`w-2 h-2 ${dot === "primary" ? "bg-primary" : "bg-outline-variant/40"}`}
-                    />
-                  ))}
+        {/* Advisory Board / Leadership Unit */}
+        <section className="max-w-7xl mx-auto px-8 mb-32">
+          <div className="flex flex-col items-center">
+            <span className="font-label text-xs tracking-[0.3em] text-[#0beae0] uppercase mb-8">LEADERSHIP UNIT</span>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-12 w-full max-w-4xl">
+              {/* Captain */}
+              <div className="bg-[#192120]/80 backdrop-blur-md border border-[#849492]/10 p-8 flex flex-col items-center text-center rounded-lg transition-transform hover:scale-[1.02] hover:border-[#0beae0]/40 group shadow-lg">
+                <div className="w-40 h-40 rounded-full overflow-hidden mb-6 border-2 border-[#0beae0] p-1 bg-[#08100f] transition-all group-hover:shadow-[0_0_30px_rgba(11,234,224,0.3)]">
+                  <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuD4twL_32olX_ZdiJJA68MM7P1vlVn6wgaLJ6LDsen8IG_5tLcmJ_b9leHqs0lUC9deB4OJ-jimampOddKlCtPmdW6_b6DwTzUlSaG0x-uNTIXyigV0_7pWuxUC54j4pIgaV_tzEsvee2jsxW9R5kVCEhjTEdbHOwBovlzfGxtFlrhzSwT0U8Mb173SVOWoZCTOajIvmngzy0B3c2JydiroRhqou9tiOxzxfk71vvJDdvLVRYEVaTwcOfyHzDppBw4r1nSpcR7MxPu-" alt="Team Captain" className="w-full h-full object-cover rounded-full" />
                 </div>
-              </motion.div>
-            ))}
-
-            {/* Join Unit CTA Card */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
-              className="bg-[#1c1b1b] p-10 border border-outline-variant/5 flex items-center justify-center group cursor-pointer hover:bg-primary/5 transition-all min-h-[260px]"
-            >
-              <div className="text-center">
-                <span className="material-symbols-outlined text-primary mb-4 text-4xl group-hover:scale-110 transition-transform">add_circle</span>
-                <p className="font-body text-[0.6875rem] font-bold text-white/70 uppercase tracking-[0.2em] group-hover:text-primary transition-colors">JOIN THIS UNIT</p>
+                <h3 className="font-display text-2xl font-bold uppercase tracking-tight mb-1 text-white">Marcus Thorne</h3>
+                <span className="font-label text-[#0beae0] text-xs tracking-widest uppercase mb-4">TEAM CAPTAIN</span>
+                <p className="text-[#c6c6c7] text-sm leading-relaxed max-w-xs">Directing strategic operations and synchronizing inter-departmental workflows for peak performance.</p>
               </div>
-            </motion.div>
+              
+              {/* Chief Engineer */}
+              <div className="bg-[#192120]/80 backdrop-blur-md border border-[#849492]/10 p-8 flex flex-col items-center text-center rounded-lg transition-transform hover:scale-[1.02] hover:border-[#0beae0]/40 group shadow-lg">
+                <div className="w-40 h-40 rounded-full overflow-hidden mb-6 border-2 border-[#0beae0] p-1 bg-[#08100f] transition-all group-hover:shadow-[0_0_30px_rgba(11,234,224,0.3)]">
+                  <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtSwQPOaHSupgcgl6BOqNowN4pddk4GjkUqpbnTwh3TeRqhu6_CVC2as8JZ_kidptzDyUvDfXI24TENgwkosZS6lLkeMbFa7WhTbWzbSzQx3zqCF6-CjXtQwU-LvA9rqkuVOilgNc_xjFBcabBEmIzt1imh1gVL9KAFiKJRI5EQulaYIEpfv_779YsjHwKQvCHm4sx69FZCv5AeWJD_SYqdp60T-gnKNUu7lp3q7YhlcpF27oWpX0G9dBNn1us2RtVer2X6r7YRizE" alt="Chief Engineer" className="w-full h-full object-cover rounded-full" />
+                </div>
+                <h3 className="font-display text-2xl font-bold uppercase tracking-tight mb-1 text-white">Elena Vance</h3>
+                <span className="font-label text-[#0beae0] text-xs tracking-widest uppercase mb-4">CHIEF ENGINEER</span>
+                <p className="text-[#c6c6c7] text-sm leading-relaxed max-w-xs">Overseeing the technical architecture and ensuring every subsystem meets precision engineering standards.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Departments Navigation (Subtle sticky bar) */}
+        <div className="sticky top-16 z-40 bg-[#0d1514]/90 backdrop-blur-md border-y border-[#3b4a48]/30 py-4 mb-20 overflow-x-auto no-scrollbar">
+          <div className="max-w-7xl mx-auto px-8 flex space-x-8 whitespace-nowrap">
+            {teamData.map((dept) => (
+              <a key={`nav-${dept.id}`} href={`#${dept.id}`} className="font-label text-[10px] tracking-widest text-[#c6c6c7] hover:text-[#0beae0] transition-colors uppercase">
+                {dept.name}
+              </a>
+            ))}
           </div>
         </div>
-      </section>
 
-      {/* CTA Section */}
-      <section className="py-40 px-8 flex justify-center items-center relative overflow-hidden bg-[#0E0E0E] border-t border-primary/20">
-        <div className="absolute inset-0 z-0">
-          <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-primary/50 to-transparent"></div>
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-primary/5 via-transparent to-transparent opacity-50"></div>
-        </div>
+        {/* Mapped Subsystems */}
+        {teamData.map((dept, index) => (
+          <section key={dept.id} id={dept.id} className="max-w-7xl mx-auto px-8 mb-32 scroll-mt-32">
+            
+            {/* Header */}
+            <div className="flex items-baseline space-x-4 mb-12">
+              <h2 className="font-display text-5xl font-black uppercase tracking-tighter text-white">{dept.name}</h2>
+              <div className="h-[1px] flex-grow bg-[#3b4a48]/50"></div>
+              <span className="font-label text-xs text-[#849492]">{(index + 1).toString().padStart(2, '0')}</span>
+            </div>
 
-        <div className="relative z-10 text-center max-w-3xl">
-          <h2 className="font-display text-5xl md:text-7xl font-black uppercase tracking-tighter mb-8 leading-none text-white">
-            READY TO PUSH THE <span className="text-primary block mt-2">LIMIT?</span>
-          </h2>
-          <p className="font-body text-white/50 mb-16 uppercase tracking-[0.2em] text-sm md:text-base leading-relaxed max-w-xl mx-auto">
-            We are always looking for the next generation of engineers, designers, and visionaries.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-6 justify-center">
-            <button className="bg-primary hover:bg-white text-on-primary-container hover:text-[#0E0E0E] px-12 py-5 font-display font-bold uppercase tracking-[0.2em] text-sm transition-all active:scale-95 shadow-[0_0_20px_rgba(255,180,171,0.2)] hover:shadow-[0_0_30px_rgba(255,255,255,0.4)]">
-              JOIN THE LAB
-            </button>
-            <button className="border border-outline-variant/40 hover:border-primary text-white hover:text-primary px-12 py-5 font-display font-bold uppercase tracking-[0.2em] text-sm transition-all active:scale-95 bg-white/5 hover:bg-white/10">
-              VIEW ROLES
-            </button>
-          </div>
-        </div>
-      </section>
+            {/* HoS Rendering */}
+            {dept.hos.length > 0 && (
+              <div className={`mb-12 ${dept.hos.length > 2 ? 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4' : 'grid grid-cols-1 md:grid-cols-2 gap-8'}`}>
+                {dept.hos.map((hos) => (
+                  dept.hos.length > 2 ? (
+                    /* Compact 4-Grid HoS Style (e.g. Business & Management) */
+                    <div key={hos.id} className="bg-[#192120]/80 backdrop-blur-md border border-[#0beae0]/30 p-4 hover:border-[#0beae0] hover:shadow-[0_0_15px_rgba(11,234,224,0.1)] transition-all flex flex-col items-center text-center">
+                      <div className="w-16 h-16 rounded-full overflow-hidden flex-shrink-0 border border-[#0beae0]/50 p-0.5 bg-[#0d1514] mb-3">
+                        <img src={hos.image} alt={hos.name} className="w-full h-full object-cover rounded-full grayscale hover:grayscale-0 transition-all opacity-80 hover:opacity-100" />
+                      </div>
+                      <span className="font-label text-[#0beae0] text-[8px] tracking-[0.2em] uppercase block mb-2">{hos.role}</span>
+                      <p className="font-display font-bold text-sm uppercase text-white line-clamp-1">{hos.name}</p>
+                      <p className="text-[10px] text-[#c6c6c7] mt-1 line-clamp-1">{hos.focus}</p>
+                    </div>
+                  ) : (
+                    /* Large Flex HoS Style (e.g. Powertrain, Chassis) */
+                    <div key={hos.id} className="bg-[#192120]/80 backdrop-blur-md border border-[#849492]/10 p-6 flex gap-6 items-center border-l-4 border-l-[#0beae0] hover:bg-[#192120] transition-colors shadow-sm">
+                      <div className="w-24 h-24 rounded-full overflow-hidden flex-shrink-0 border-2 border-[#0beae0]/50 p-0.5 bg-[#2e3635]">
+                        <img src={hos.image} alt={hos.name} className="w-full h-full object-cover rounded-full grayscale hover:grayscale-0 transition-all opacity-80 hover:opacity-100" />
+                      </div>
+                      <div className="overflow-hidden">
+                        <span className="font-label text-[#0beae0] text-[10px] tracking-[0.2em] uppercase line-clamp-1">{hos.role}</span>
+                        <h4 className="font-display text-xl font-bold uppercase mb-1 text-white line-clamp-1">{hos.name}</h4>
+                        <p className="text-[#c6c6c7] text-xs line-clamp-2">{hos.focus}</p>
+                      </div>
+                    </div>
+                  )
+                ))}
+              </div>
+            )}
 
+            {/* Members Rendering Grid */}
+            {dept.members.length > 0 && (
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                {dept.members.map((member) => (
+                  <div key={member.id} className="bg-[#192120]/80 backdrop-blur-md border border-[#3b4a48]/40 hover:border-[#0beae0]/40 transition-colors p-4 group shadow-sm hover:shadow-[0_0_10px_rgba(11,234,224,0.05)] cursor-default">
+                    <p className="font-display font-bold text-sm uppercase text-white group-hover:text-[#0beae0] transition-colors line-clamp-1">{member.name}</p>
+                    <p className="font-label text-[9px] text-[#849492] tracking-wider uppercase mt-1 line-clamp-1">{member.focus}</p>
+                  </div>
+                ))}
+              </div>
+            )}
+            
+          </section>
+        ))}
+
+      </main>
     </div>
   );
 }

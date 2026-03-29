@@ -85,30 +85,58 @@ export default function GalleryPage() {
 
       {/* FEATURE CARDS (UNCHANGED) */}
       <section className="max-w-[1920px] mx-auto px-6 py-12 md:px-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 perspective-1000">
 
-          <Link href="/gallery/arion-in-action" className="lg:col-span-8 block">
-            <div className="relative aspect-video min-h-[400px] border border-white/10 overflow-hidden">
-              <img className="w-full h-full object-cover opacity-60" src="/images/Car_1.jpeg" />
-              <div className="absolute bottom-6 left-6">
-                <h2 className="text-4xl font-bold text-white">ARION IN ACTION</h2>
+          <Link href="/gallery/arion-in-action" className="lg:col-span-8 block outline-none">
+            <motion.div 
+              whileHover={{ scale: 1.02, rotateX: 2, rotateY: -2, y: -5 }}
+              transition={{ type: "spring", stiffness: 300, damping: 20 }}
+              className="relative aspect-video min-h-[400px] border border-white/10 overflow-hidden shadow-lg hover:shadow-[0_20px_40px_-15px_rgba(11,234,224,0.3)] hover:border-cyan-400/50 transition-colors duration-500 rounded-sm"
+            >
+              <motion.img 
+                className="w-full h-full object-cover opacity-60 grayscale transition-all duration-700" 
+                src="/images/Car_1.jpeg" 
+                whileHover={{ scale: 1.1, filter: "grayscale(0%)", opacity: 0.8 }}
+                transition={{ duration: 0.7 }}
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0E0E0E] via-[#0E0E0E]/50 to-transparent pointer-events-none"></div>
+              <div className="absolute bottom-6 left-6 z-20">
+                <h2 className="text-4xl font-bold text-white uppercase tracking-tighter drop-shadow-lg">ARION IN ACTION</h2>
               </div>
-            </div>
+            </motion.div>
           </Link>
 
           <div className="lg:col-span-4 flex flex-col gap-6">
-            <Link href="/gallery/formula-bharat-2026">
-              <div className="relative h-[200px] border border-white/10 overflow-hidden">
-                <img className="w-full h-full object-cover opacity-60" src="/images/Car_1.jpeg" />
-                <div className="absolute bottom-4 left-4 text-white">FORMULA BHARAT 2026</div>
-              </div>
+            <Link href="/gallery/formula-bharat-2026" className="flex-1 block outline-none">
+              <motion.div 
+                whileHover={{ scale: 1.03, rotateX: -2, rotateY: 2, y: -3 }}
+                transition={{ type: "spring", stiffness: 300, damping: 20 }}
+                className="relative h-full min-h-[200px] border border-white/10 overflow-hidden hover:border-cyan-400/50 shadow-md hover:shadow-[0_15px_30px_-10px_rgba(11,234,224,0.2)] transition-colors duration-500 rounded-sm"
+              >
+                <motion.img 
+                  className="absolute inset-0 w-full h-full object-cover opacity-60 grayscale transition-all duration-700" 
+                  src="/images/Car_1.jpeg" 
+                  whileHover={{ scale: 1.1, filter: "grayscale(0%)" }}
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0E0E0E] via-transparent to-transparent pointer-events-none"></div>
+                <div className="absolute bottom-4 left-4 text-white font-bold uppercase z-20 drop-shadow-md">FORMULA BHARAT 2026</div>
+              </motion.div>
             </Link>
 
-            <Link href="/gallery/sponsor-x-arion">
-              <div className="relative h-[200px] border border-white/10 overflow-hidden">
-                <img className="w-full h-full object-cover opacity-60" src="/images/Car_1.jpeg" />
-                <div className="absolute bottom-4 left-4 text-white">SPONSOR X ARION</div>
-              </div>
+            <Link href="/gallery/sponsor-x-arion" className="flex-1 block outline-none">
+              <motion.div 
+                whileHover={{ scale: 1.03, rotateX: 2, rotateY: 2, y: -3 }}
+                transition={{ type: "spring", stiffness: 300, damping: 20 }}
+                className="relative h-full min-h-[200px] border border-white/10 overflow-hidden hover:border-cyan-400/50 shadow-md hover:shadow-[0_15px_30px_-10px_rgba(11,234,224,0.2)] transition-colors duration-500 rounded-sm"
+              >
+                <motion.img 
+                  className="absolute inset-0 w-full h-full object-cover opacity-60 grayscale transition-all duration-700" 
+                  src="/images/Car_1.jpeg" 
+                  whileHover={{ scale: 1.1, filter: "grayscale(0%)" }}
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0E0E0E] via-transparent to-transparent pointer-events-none"></div>
+                <div className="absolute bottom-4 left-4 text-white font-bold uppercase z-20 drop-shadow-md">SPONSOR X ARION</div>
+              </motion.div>
             </Link>
           </div>
 
