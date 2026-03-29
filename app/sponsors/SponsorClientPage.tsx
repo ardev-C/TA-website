@@ -22,7 +22,7 @@ export default function SponsorClientPage() {
   const bronzeSponsors = sponsors.filter(s => s.tier === "Bronze");
 
   return (
-    <div className="pt-20 bg-surface text-on-surface font-body selection:bg-primary-container selection:text-on-primary-container min-h-screen">
+    <div className="bg-surface text-on-surface font-body selection:bg-primary-container selection:text-on-primary-container min-h-screen">
       
       {/* Hero Section */}
       <section className="relative h-[70vh] min-h-[600px] flex items-center justify-center overflow-hidden bg-surface-container-lowest border-b border-primary/20">

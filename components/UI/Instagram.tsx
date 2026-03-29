@@ -1,6 +1,6 @@
 import * as React from "react";
 import { Heart, MessageCircle, Send, Bookmark, MoreHorizontal, Smile } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/data/utils";
 
 interface InstagramPostProps {
   user?: {
@@ -222,4 +222,4 @@ export default function InstagramPostDemo() {
   );
 }
 
-Copy Prompt
+
