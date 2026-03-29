@@ -38,40 +38,39 @@ export default function TeamPage() {
   const [activeTab, setActiveTab] = useState(DEPARTMENTS[0]);
 
   return (
-    <div className="pt-20 bg-surface text-on-surface font-body selection:bg-primary-container selection:text-on-primary-container min-h-screen">
+    <div className="bg-surface text-on-surface font-body selection:bg-primary-container selection:text-on-primary-container min-h-screen">
 
       {/* Hero Section */}
-      <section className="relative h-[80vh] min-h-[600px] w-full flex items-center justify-center overflow-hidden border-b border-primary/20 bg-surface">
-        <div className="absolute inset-0 z-0">
-          <div className="absolute inset-0 bg-gradient-to-b from-surface/40 via-surface/80 to-surface z-10"></div>
-          <div className="absolute inset-0 w-full h-full bg-[#1c1b1b] opacity-40 blur-sm scale-105 z-0" />
-          <video
-            autoPlay
-            loop
-            muted
-            playsInline
-            className="absolute inset-0 w-full h-full object-cover z-0 opacity-40"
-          >
-            <source src="/videos/LandingPageVideo.mp4" type="video/mp4" />
-          </video>
-        </div>
+<section className="relative h-[80vh] min-h-[600px] w-full flex items-center justify-center overflow-hidden border-b border-primary/20 bg-surface">
+  <div className="absolute inset-0 z-0">
+    <div className="absolute inset-0 bg-gradient-to-b from-surface/40 via-surface/80 to-surface z-10"></div>
+    <div className="absolute inset-0 w-full h-full bg-[#1c1b1b] opacity-40 blur-sm scale-105 z-0" />
 
-        <div className="relative z-20 text-center px-6 mt-16">
-          <motion.div
-            initial="hidden"
-            animate="visible"
-            transition={{ duration: 0.8 }}
-            variants={fadeIn}
-            className="flex flex-col items-center"
-          >
-            <span className="font-body text-[0.6875rem] uppercase tracking-[0.3em] text-primary mb-6 font-bold">Precision Engineering Excellence</span>
-            <h1 className="font-display text-5xl md:text-8xl lg:text-9xl font-black uppercase tracking-tighter leading-none mb-8 text-white">
-              ENGINEERS <br /> OF SPEED
-            </h1>
-            <div className="w-32 h-1 bg-primary"></div>
-          </motion.div>
-        </div>
-      </section>
+    <img
+      src="/images/Car_1.jpeg"
+      alt="Team Arion car"
+      className="absolute inset-0 w-full h-full object-cover z-0 opacity-40"
+    />
+  </div>
+
+  <div className="relative z-20 mt-16 px-6 text-center">
+    <motion.div
+      initial="hidden"
+      animate="visible"
+      transition={{ duration: 0.8 }}
+      variants={fadeIn}
+      className="flex flex-col items-center"
+    >
+      <span className="font-body mb-6 text-[0.6875rem] font-bold uppercase tracking-[0.3em] text-primary">
+        Precision Engineering Excellence
+      </span>
+      <h1 className="font-display mb-8 text-5xl font-black uppercase leading-none tracking-tighter text-white md:text-8xl lg:text-9xl">
+        ENGINEERS <br /> OF SPEED
+      </h1>
+      <div className="h-1 w-32 bg-primary"></div>
+    </motion.div>
+  </div>
+</section>
 
       {/* Advisory Board / Leadership Section */}
       <section className="py-24 px-8 md:px-24 bg-surface-container-lowest border-b border-outline-variant/20">

@@ -6,8 +6,8 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 
 const NAV_LINKS = [
-  { name: "HOME", href: "/" },
   { name: "TEAM", href: "/team" },
+  { name: "Our Car", href: "/our-car" },
   { name: "SPONSORS", href: "/sponsors" },
   { name: "BLOG", href: "/blog" },
   { name: "CONTACT", href: "/contact" },
@@ -20,10 +20,12 @@ export default function Navbar() {
   return (
     <>
       <nav className="fixed top-0 w-full z-50 bg-[#131313]/90 backdrop-blur-md border-b border-primary/20 flex justify-between items-center px-6 py-4 max-w-[1920px] mx-auto left-0 right-0">
-      <div className="flex items-center gap-4">
-        <Image alt="TEAM ARION Logo" width={32} height={32} src="/images/logo.png" className="h-8 w-8 object-contain" />
-        <span className="text-xl font-black text-primary tracking-tighter font-display uppercase">TEAM ARION</span>
-      </div>
+      <Link href="/" className="flex items-center gap-4">
+  <Image alt="TEAM ARION Logo" width={32} height={32} src="/images/logo.jpg" className="h-8 w-8 object-contain" />
+  <span className="text-xl font-black text-primary tracking-tighter font-display uppercase">
+    TEAM ARION
+  </span>
+</Link>
       
       <div className="hidden md:flex items-center gap-8">
         {NAV_LINKS.map((link) => {
