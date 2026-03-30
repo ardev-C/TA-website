@@ -1,7 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import CarViewer from "@/components/3D/CarViewer";
+import dynamic from "next/dynamic";
+
+const CarViewer = dynamic(() => import("@/components/3D/CarViewer"), {
+  ssr: false,
+});
 import ViewControls from "@/components/viewer/ViewControls";
 import SidePanel from "@/components/viewer/SidePanel";
 
@@ -60,13 +64,7 @@ export default function OurCarPage() {
           <CarViewer view={view} focus={focus} />
         </div>
 
-        {/* 🎮 CONTROLS */}
-
         
-        <div className="w-[600px] h-[600px] relative">
-          <CarViewer view={view} focus={focus} />
-        </div>
-
         
 
         <ViewControls view={view} setView={setView} />
